@@ -1,0 +1,27 @@
+# Kết quả chạy npm test ngay sau khi thêm 3 test mới (trước khi sửa server/index.js)
+
+Lệnh: npm test
+Kết quả: 26 pass, 3 fail (exit code 1)
+
+# Subtest: Booking API safety
+    ok 1 - rejects a title made of spaces only
+    ok 2 - rejects a date that does not exist
+    ok 3 - rejects a room that does not exist
+    ok 4 - moves a booking to a free time
+    ok 5 - refuses to move a booking onto another one
+    not ok 6 - returns 400 in Vietnamese and stays alive for malformed, empty, null, or non-object POST /api/bookings bodies
+      error: 'fetch failed'
+      location: 'tests/safety.api.test.js:55:3'
+    not ok 7 - returns 400 in Vietnamese and stays alive for malformed, null, or non-object cancel bodies without cancelling
+      error: 'fetch failed'
+      location: 'tests/safety.api.test.js:69:3'
+    not ok 8 - returns 400 in Vietnamese and stays alive for malformed, empty, null, or non-object reschedule bodies
+      error: 'fetch failed'
+      location: 'tests/safety.api.test.js:90:3'
+
+# tests 29
+# suites 3
+# pass 26
+# fail 3
+
+Giải thích: Test số 6 gửi `{bad` vào POST /api/bookings làm tiến trình máy chủ sập ngay lập tức (ECONNRESET / fetch failed), kéo theo test 7 và 8 cũng không thể kết nối tới máy chủ.

@@ -1,0 +1,78 @@
+# Kết quả tái hiện lỗi trước khi sửa (chạy server/index.js)
+
+Lệnh kiểm tra: chạy server/index.js với DB tạm và gửi từng payload hỏng, sau mỗi lần gọi GET /api/health để kiểm tra máy chủ còn sống hay đã tắt.
+
+=== Case 1: Đặt lịch (POST /api/bookings) | Body: {bad (sai dạng) ===
+Response: Không trả lời (ECONNRESET)
+Alive (/api/health): Không (exitCode=1)
+Server stderr:
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///d:/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== Case 2: Đặt lịch (POST /api/bookings) | Body: "" (để trống) ===
+Response: Không trả lời (ECONNRESET)
+Alive (/api/health): Không (exitCode=1)
+Server stderr:
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///d:/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== Case 3: Đặt lịch (POST /api/bookings) | Body: null ===
+Response: Không trả lời (ECONNRESET)
+Alive (/api/health): Không (exitCode=1)
+Server stderr:
+file:///d:/homework-session-13-bank/ex02/app/server/index.js:112
+      roomId,
+      ^
+
+TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+    at Server.<anonymous> (file:///d:/homework-session-13-bank/ex02/app/server/index.js:112:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== Case 4: Đặt lịch (POST /api/bookings) | Body: {} (thiếu trường) ===
+Response: HTTP 400 {"error":"Thông tin chưa hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 5: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: {bad (sai dạng) ===
+Response: Không trả lời (ECONNRESET)
+Alive (/api/health): Không (exitCode=1)
+Server stderr:
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///d:/homework-session-13-bank/ex02/app/server/index.js:201:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== Case 6: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: null ===
+Response: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive (/api/health): Có (200 OK)
+Ghi chú: Không sập nhưng vẫn cho hủy lịch thay vì trả 400 vì null không phải object hợp lệ.
+
+=== Case 7: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: "" (để trống) ===
+Response: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive (/api/health): Có (200 OK)
+
+=== Case 8: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: {} (thiếu trường) ===
+Response: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive (/api/health): Có (200 OK)

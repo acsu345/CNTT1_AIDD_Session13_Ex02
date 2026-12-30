@@ -1,0 +1,35 @@
+# Kết quả gửi lại đúng các dữ liệu hỏng sau khi sửa (chạy server/index.js)
+
+Lệnh kiểm tra: chạy server/index.js với DB tạm và gửi lại đúng 8 payload trong bảng, sau mỗi lần gọi GET /api/health để xác nhận máy chủ vẫn chạy.
+
+=== Case 1: Đặt lịch (POST /api/bookings) | Body: {bad (sai dạng) ===
+Response: HTTP 400 {"error":"Dữ liệu gửi lên không hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 2: Đặt lịch (POST /api/bookings) | Body: "" (để trống) ===
+Response: HTTP 400 {"error":"Dữ liệu gửi lên không hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 3: Đặt lịch (POST /api/bookings) | Body: null ===
+Response: HTTP 400 {"error":"Dữ liệu gửi lên không hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 4: Đặt lịch (POST /api/bookings) | Body: {} (thiếu trường) ===
+Response: HTTP 400 {"error":"Thông tin chưa hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 5: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: {bad (sai dạng) ===
+Response: HTTP 400 {"error":"Dữ liệu gửi lên không hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 6: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: null ===
+Response: HTTP 400 {"error":"Dữ liệu gửi lên không hợp lệ"}
+Alive (/api/health): Có (200 OK)
+
+=== Case 7: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: "" (để trống) ===
+Response: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive (/api/health): Có (200 OK)
+
+=== Case 8: Hủy lịch (PATCH /api/bookings/1/cancel) | Body: {} (thiếu trường) ===
+Response: HTTP 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive (/api/health): Có (200 OK)

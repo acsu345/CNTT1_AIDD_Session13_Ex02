@@ -1,0 +1,50 @@
+# Kết quả chạy npm test sau khi sửa server/index.js
+
+Lệnh: npm test
+Kết quả: 29 pass, 0 fail (exit code 0)
+
+# Subtest: Booking API
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+    ok 2 - rejects invalid booking payloads with 400
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+    ok 6 - cancels following occurrences in a weekly series
+    ok 7 - returns 404 when cancelling a non-existent booking
+    ok 8 - (1) allows cancelling a booking that starts in the future
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 11 - returns 404 when rescheduling a non-existent booking
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+ok 1 - Booking API
+
+# Subtest: date helpers
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+    ok 3 - addDaysISO adds days across month and year boundaries
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 7 - reads the current time as Vietnam time on any machine
+ok 2 - date helpers
+
+# Subtest: Booking API safety
+    ok 1 - rejects a title made of spaces only
+    ok 2 - rejects a date that does not exist
+    ok 3 - rejects a room that does not exist
+    ok 4 - moves a booking to a free time
+    ok 5 - refuses to move a booking onto another one
+    ok 6 - returns 400 in Vietnamese and stays alive for malformed, empty, null, or non-object POST /api/bookings bodies
+    ok 7 - returns 400 in Vietnamese and stays alive for malformed, null, or non-object cancel bodies without cancelling
+    ok 8 - returns 400 in Vietnamese and stays alive for malformed, empty, null, or non-object reschedule bodies
+ok 3 - Booking API safety
+
+# tests 29
+# suites 3
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
